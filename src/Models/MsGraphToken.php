@@ -8,8 +8,10 @@ class MsGraphToken extends Model
 {
     protected $guarded = [];
 
-    public function __construct()
+    public function __construct(array $attributes = [])
     {
+        parent::__construct($attributes);
+
         $this->setConnection(config('msgraph.dbConnection'));
     }
 }

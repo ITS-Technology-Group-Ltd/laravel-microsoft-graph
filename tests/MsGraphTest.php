@@ -29,9 +29,10 @@ test('is connected returns false when no data in db', function () {
 test('is connected returns true when data exists in db', function () {
     $userId = 1;
     MsGraphToken::create([
-        'user_id'      => $userId,
-        'access_token' => 'ghgh4h22',
-        'expires'      => strtotime('+1 day'),
+        'user_id'        => $userId,
+        'access_token'   => 'ghgh4h22',
+        'refresh_token'  => 'refresh-token',
+        'expires'        => strtotime('+1 day'),
     ]);
 
     $connect = MsGraphFacade::isConnected($userId);
@@ -42,9 +43,10 @@ test('is connected returns true when data exists in db', function () {
 test('is redirected to logout', function () {
     $userId = 1;
     MsGraphToken::create([
-        'user_id'      => $userId,
-        'access_token' => 'ghgh4h22',
-        'expires'      => strtotime('+1 day'),
+        'user_id'        => $userId,
+        'access_token'   => 'ghgh4h22',
+        'refresh_token'  => 'refresh-token',
+        'expires'        => strtotime('+1 day'),
     ]);
 
     $this->assertDatabaseCount('ms_graph_tokens', 1);
@@ -59,9 +61,10 @@ test('is redirected to logout', function () {
 test('get access token when exists', function () {
     $userId = 1;
     MsGraphToken::create([
-        'user_id'      => $userId,
-        'access_token' => 'ghgh4h22',
-        'expires'      => strtotime('+1 day'),
+        'user_id'        => $userId,
+        'access_token'   => 'ghgh4h22',
+        'refresh_token'  => 'refresh-token',
+        'expires'        => strtotime('+1 day'),
     ]);
 
     $response = MsGraphFacade::getAccessToken($userId);

@@ -17,7 +17,7 @@ class MsGraphServiceProvider extends ServiceProvider
     public function boot(Router $router)
     {
         $this->mergeConfigFrom(__DIR__.'/../config/msgraph.php', 'msgraph');
-        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+        $this->loadMigrationsFrom(__DIR__.'/database/migrations');
         $this->registerMiddleware($router);
 
         if ($this->app->runningInConsole()) {

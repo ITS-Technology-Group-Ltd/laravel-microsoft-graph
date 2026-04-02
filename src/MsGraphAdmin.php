@@ -114,15 +114,15 @@ class MsGraphAdmin
             return $this->connect($redirect);
         }
 
-        $now = now()->addMinutes(5);
+        // compare unix timestamps (expires is stored as time() + ttl from storeToken)
+        $now = time() + 300;
 
-        if ($token->expires < $now) {
+        if ((int) $token->expires < $now) {
             return $this->connect($redirect);
-        } else {
-
-            // Token is still valid, just return it
-            return $token->access_token;
         }
+
+        // token is still valid, just return it
+        return $token->access_token;
     }
 
     /**

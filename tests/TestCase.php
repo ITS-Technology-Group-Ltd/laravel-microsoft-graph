@@ -20,12 +20,15 @@ class TestCase extends Orchestra
 
     protected function getEnvironmentSetUp($app)
     {
-        // Setup default database to use sqlite :memory:
+        // setup default database to use sqlite :memory:
         $app['config']->set('database.default', 'testbench');
         $app['config']->set('database.connections.testbench', [
             'driver'   => 'sqlite',
             'database' => ':memory:',
             'prefix'   => '',
         ]);
+
+        // msgraph model always uses msgraph.dbConnection (defaults to mysql in config)
+        $app['config']->set('msgraph.dbConnection', 'testbench');
     }
 }
